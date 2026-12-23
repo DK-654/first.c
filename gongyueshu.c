@@ -5,10 +5,12 @@ int GetMin(int a, int b);
 int gcd(int a, int b);
 int main(void)
 {
-    int a, b, g;
+    int a, b, g, l;
     scanf("%d %d",&a, &b);
     g = gcd(a, b);//利用自己定义的函数直接求最大公约数
-    printf("gcd=%d",g);
+    l = (float)(a * b)/g;
+    printf("gcd=%d\n",g);
+    printf("lcm=%d", l);
     return 0;
 }
 //函数定义开始
