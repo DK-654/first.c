@@ -1,0 +1,66 @@
+//录入信息函数定义开始
+void input(int a, Employee *c)
+{
+    int i;
+    char j;
+    FILE *fp;                           //定义文件指针
+
+    fp = fopen(FILE_NAME, "w");         //打开文件
+
+    if(fp == NULL)                      //判断文件是否打开成功
+    {
+        printf("文件打开失败！\n");
+        return;
+    }
+
+    printf("工号    姓名    基本工资    津贴\n");
+
+    for(i = 0; i < a; i++)
+    {
+        scanf("%d", &c[i].id);
+        scanf("%49s", c[i].name);
+        scanf("%lf", &c[i].base);
+        scanf("%lf", &c[i].allowance);
+
+        //将当前员工的信息写入文件
+        fprintf(fp, "%d %s %.2f %.2f\n",
+                c[i].id,
+                c[i].name,
+                c[i].base,
+                c[i].allowance);
+
+        printf("\n");
+
+        //已经录入最后一名员工，无需继续询问
+        if(i == a - 1)
+            break;
+
+        do
+        {
+            printf("是否录入下一位员工信息(Y/N):");
+            scanf(" %c", &j);
+
+            switch(j)
+            {
+                case 'Y':
+                case 'y':
+                    break;
+
+                case 'N':
+                case 'n':
+                    fclose(fp);         //退出前关闭文件
+                    printf("信息保存成功！\n");
+                    return;
+
+                default:
+                    printf("输入无效,请输入Y或N!\n");
+                    break;
+            }
+
+        }while(j != 'Y' && j != 'y' &&
+               j != 'N' && j != 'n');
+    }
+
+    fclose(fp);                         //关闭文件
+    printf("信息保存成功！\n");
+}
