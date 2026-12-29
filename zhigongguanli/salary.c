@@ -63,7 +63,7 @@ int main(void)
                     printf("人数必须在1到500之间。\n");
                     break;
                 }
-                clearline();
+                clearLine();
                 cur = input(planned, emp);
                 if (cur < 0) return 1;
                 calculate(cur, emp);
@@ -135,7 +135,7 @@ int input(int a, Employee *c)
         {
             printf("是否录入下一位员工信息(Y/N):");
             if (scanf(" %c", &j) != 1) return -1;
-            clearline();
+            clearLine();
             switch(j)
             {
                 case 'Y':
